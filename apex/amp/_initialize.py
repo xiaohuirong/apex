@@ -1,5 +1,8 @@
 import torch
-from torch._six import string_classes
+if hasattr(torch, '_six'):
+    from torch._six import string_classes
+else:
+    string_classes = (str, bytes)
 import functools
 import numpy as np
 import sys
